@@ -68,3 +68,165 @@ h1, h2, h3, h4, h5 { font-family: var(--font-display); line-height: 1.1; }
   50% { transform: translateY(-12px); }
 }
 .float-anim { animation: float 6s ease-in-out infinite; }
+
+/* ============================================================ */
+/* MOBILE-SPECIFIC OPTIMIZATIONS FOR RESPONSIVE DISPLAY       */
+/* ============================================================ */
+
+/* Prevent text selection issues on mobile */
+@media (max-width: 768px) {
+  body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Allow text selection in inputs and textareas */
+  input, textarea, [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+
+  /* Ensure touch elements are at least 44x44px */
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Improve tap feedback */
+  button, a {
+    -webkit-tap-highlight-color: rgba(245, 197, 24, 0.2);
+  }
+
+  /* Optimize font sizes for mobile readability */
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.875rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  /* Reduce horizontal padding on very small screens */
+  @media (max-width: 480px) {
+    body {
+      padding: 0;
+    }
+
+    html {
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+  }
+
+  /* Ensure main content doesn't get hidden behind fixed navbar */
+  main {
+    margin-top: 60px;
+  }
+
+  /* Optimize images for mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Smooth scrolling on mobile */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Optimize form inputs for mobile */
+  input, textarea, select {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--mist);
+    width: 100%;
+  }
+
+  /* Improve button accessibility */
+  button, .button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  /* Prevent horizontal scroll */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+}
+
+/* Optimize for tablets (768px - 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  main {
+    margin-top: 70px;
+  }
+
+  html {
+    font-size: 15px;
+  }
+}
+
+/* Desktop and larger screens */
+@media (min-width: 1025px) {
+  main {
+    margin-top: 70px;
+  }
+
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dark mode support (optional) */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track { background: var(--ink-mid); }
+}
